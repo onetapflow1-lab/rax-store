@@ -1,69 +1,184 @@
-import Image from "next/image";
+const products = [
+  {
+    name: "Vintage Graphic Tee",
+    category: "TOPS",
+    price: "₹399",
+    oldPrice: "₹799",
+    image:
+      "https://images.unsplash.com/photo-1521572163474-6864f9cf17ab?w=700",
+    tag: "BEST SELLER",
+  },
+  {
+    name: "Classic Denim Jacket",
+    category: "OUTERWEAR",
+    price: "₹899",
+    oldPrice: "₹1,499",
+    image:
+      "https://images.unsplash.com/photo-1551028719-00167b16eac5?w=700",
+    tag: "RARE FIND",
+  },
+  {
+    name: "Vintage Denim Jeans",
+    category: "BOTTOMS",
+    price: "₹699",
+    oldPrice: "₹1,199",
+    image:
+      "https://images.unsplash.com/photo-1542272604-787c3835535d?w=700",
+    tag: "TRENDING",
+  },
+  {
+    name: "Streetwear Essential",
+    category: "COLLECTION",
+    price: "₹549",
+    oldPrice: "₹999",
+    image:
+      "https://images.unsplash.com/photo-1576566588028-4147f3842f27?w=700",
+    tag: "JUST DROPPED",
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert h-5 w-[100px]"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the{" "}
-            <code className="rounded bg-black/[.06] px-1.5 py-0.5 font-mono text-[0.9em] dark:bg-white/[.08]">
-              page.tsx
-            </code>{" "}
-            file.
+    <main>
+      <div className="announcement">
+        DISCOVER YOUR NEXT FAVOURITE FIT — FREE SHIPPING ON ORDERS OVER ₹1499
+      </div>
+
+      <header className="navbar">
+        <a href="#" className="logo">
+          RA<span>-</span>X.
+        </a>
+
+        <nav className="nav-links">
+          <a href="#home">HOME</a>
+          <a href="#shop">SHOP ALL</a>
+          <a href="#collections">COLLECTIONS</a>
+          <a href="#about">ABOUT US</a>
+        </nav>
+
+        <div className="nav-actions">
+          <a href="#shop">SEARCH</a>
+          <a href="/account">ACCOUNT</a>
+          <a href="/cart" className="cart-link">
+            BAG (0)
+          </a>
+        </div>
+      </header>
+
+      <section className="hero" id="home">
+        <div className="hero-content">
+          <p className="eyebrow">SECOND HAND. FIRST CHOICE.</p>
+
+          <h1>
+            OLD SOUL.
+            <br />
+            <span>NEW STYLE.</span>
           </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
+
+          <p className="hero-description">
+            Unique pieces. Timeless style. Better choices.
+            Discover pre-loved fashion that tells a story.
           </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Image
-              className="dark:invert h-[14px] w-4"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={14}
-            />
-            Deploy Now
+
+          <a href="#shop" className="primary-button">
+            EXPLORE THE COLLECTION ↗
           </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            Documentation
+
+          <div className="hero-bottom">
+            <span>PRE-LOVED, RE-IMAGINED.</span>
+            <span>EST. 2026 — INDIA</span>
+          </div>
+        </div>
+
+        <div className="hero-image">
+          <img
+            src="https://images.unsplash.com/photo-1529139574466-a303027c1d8b?w=1200"
+            alt="Streetwear fashion collection"
+          />
+          <div className="image-label">
+            <span>THE NEW ERA OF THRIFT</span>
+            <strong>01 / 04</strong>
+          </div>
+        </div>
+      </section>
+
+      <section className="ticker">
+        <div>
+          VINTAGE FINDS ✳ UNIQUE PIECES ✳ BETTER FASHION ✳
+          VINTAGE FINDS ✳ UNIQUE PIECES ✳ BETTER FASHION ✳
+        </div>
+      </section>
+
+      <section className="shop-section" id="shop">
+        <div className="section-heading">
+          <div>
+            <p className="eyebrow">HANDPICKED FOR YOU</p>
+            <h2>THE LATEST FINDS<span>.</span></h2>
+          </div>
+          <a href="/shop" className="text-link">
+            VIEW ALL PRODUCTS ↗
           </a>
         </div>
-      </main>
-    </div>
+
+        <div className="product-grid">
+          {products.map((product, index) => (
+            <article className="product-card" key={product.name}>
+              <a href={`/product/${index + 1}`} className="product-image">
+                <img src={product.image} alt={product.name} />
+                <span className="product-tag">{product.tag}</span>
+                <span className="quick-view">VIEW PRODUCT ↗</span>
+              </a>
+
+              <div className="product-info">
+                <div>
+                  <p className="product-category">{product.category}</p>
+                  <h3>{product.name}</h3>
+                </div>
+
+                <div className="product-price">
+                  <strong>{product.price}</strong>
+                  <del>{product.oldPrice}</del>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      </section>
+
+      <section className="manifesto" id="about">
+        <p className="eyebrow">MORE THAN JUST CLOTHES</p>
+        <h2>
+          GOOD STYLE.
+          <br />
+          <span>SECOND CHANCES.</span>
+        </h2>
+        <p>
+          We believe great fashion doesn't have to be new.
+          Every piece deserves another story. Find yours at RA-X.
+        </p>
+        <a href="#shop" className="light-button">
+          DISCOVER RA-X ↗
+        </a>
+      </section>
+
+      <section className="newsletter" id="collections">
+        <div>
+          <p className="eyebrow">STAY IN THE LOOP</p>
+          <h2>GOOD FINDS DON'T WAIT.</h2>
+          <p>Be the first to know about fresh drops and exclusive finds.</p>
+        </div>
+        <a href="mailto:hello@ra-x.in" className="primary-button">
+          GET IN TOUCH ↗
+        </a>
+      </section>
+
+      <footer className="footer">
+        <a href="#" className="logo footer-logo">
+          RA<span>-</span>X.
+        </a>
+        <p>THRIFT. REDEFINED.</p>
+        <p>© 2026 RA-X. ALL RIGHTS RESERVED.</p>
+      </footer>
+    </main>
   );
 }
